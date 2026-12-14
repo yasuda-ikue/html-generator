@@ -1,0 +1,12 @@
+minimumReleaseAge: 10080       # 公開後7日間（10,080分）未満のバージョンを拒否
+minimumReleaseAgeStrict: true  # 条件未達時のフォールバック解決を禁止
+blockExoticSubdeps: true       # 推移的依存のgit/tarball URL等を禁止
+trustPolicy: no-downgrade      # 公開元の信頼レベル低下を検知・ブロック
+strictDepBuilds: true          # 未承認ライフサイクルスクリプトがあればinstall失敗
+savePrefix: ""                 # 依存追加時は ^ なしの厳密バージョンで固定
+pmOnFail: error                # packageManager不一致時は暗黙DLせずエラー停止
+engineStrict: true             # engines.node (>=22.0.0) 不一致を警告ではなくエラー停止
+
+# 必要最小限のビルドスクリプト許可リスト（実装時に実測して最小化）
+allowBuilds:
+  esbuild: true
